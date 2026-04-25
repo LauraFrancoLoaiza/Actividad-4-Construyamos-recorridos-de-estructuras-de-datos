@@ -1,0 +1,75 @@
+
+# Clase Nodo
+class Nodo:
+    def __init__(self, valor):
+        self.valor = valor
+        self.izq = None
+        self.der = None
+
+
+# Recorrido Inorden
+def inorden(raiz):
+    if raiz:
+        inorden(raiz.izq)
+        print(raiz.valor, end=" ")
+        inorden(raiz.der)
+
+
+# Recorrido Preorden
+def preorden(raiz):
+    if raiz:
+        print(raiz.valor, end=" ")
+        preorden(raiz.izq)
+        preorden(raiz.der)
+
+
+# Recorrido Postorden
+def postorden(raiz):
+    if raiz:
+        postorden(raiz.izq)
+        postorden(raiz.der)
+        print(raiz.valor, end=" ")
+
+# INGRESAR NODOS POR CONSOLA
+
+raiz_valor = input("Ingrese el nodo raíz: ")
+raiz = Nodo(raiz_valor)
+
+izq = input(f"Ingrese hijo izquierdo de {raiz_valor} (vacío si no tiene): ")
+if izq != "":
+    raiz.izq = Nodo(izq)
+
+der = input(f"Ingrese hijo derecho de {raiz_valor} (vacío si no tiene): ")
+if der != "":
+    raiz.der = Nodo(der)
+
+# Hijos del nodo izquierdo
+if raiz.izq:
+    izq2 = input(f"Ingrese hijo izquierdo de {raiz.izq.valor} (vacío si no tiene): ")
+    if izq2 != "":
+        raiz.izq.izq = Nodo(izq2)
+
+    der2 = input(f"Ingrese hijo derecho de {raiz.izq.valor} (vacío si no tiene): ")
+    if der2 != "":
+        raiz.izq.der = Nodo(der2)
+
+# Hijos del nodo derecho
+if raiz.der:
+    izq3 = input(f"Ingrese hijo izquierdo de {raiz.der.valor} (vacío si no tiene): ")
+    if izq3 != "":
+        raiz.der.izq = Nodo(izq3)
+
+    der3 = input(f"Ingrese hijo derecho de {raiz.der.valor} (vacío si no tiene): ")
+    if der3 != "":
+        raiz.der.der = Nodo(der3)
+
+# MOSTRAR RECORRIDOS
+
+print("\nInorden:")
+inorden(raiz)
+
+print("\nPreorden:")
+preorden(raiz)
+
+print("\nPostorden:")
+postorden(raiz)
